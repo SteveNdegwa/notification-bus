@@ -18,6 +18,6 @@ def check_task_mode(app_configs=None, **kwargs):
         return []
     return [checks.Warning(
         "TESTING is off and CELERY_BROKER_URL is empty, so notifications cannot be queued.",
-        hint="For local runs put TESTING=True in .env (next to manage.py) to send synchronously; "
+        hint="For local runs put TESTING=True in .env (next to manage.py) to send from background threads; "
              "otherwise set CELERY_BROKER_URL and run a Celery worker.",
         id="core.W001")]

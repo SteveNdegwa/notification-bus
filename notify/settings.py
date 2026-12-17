@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 import os
+import sys
 from pathlib import Path
 
 from corsheaders.defaults import default_headers
@@ -47,9 +48,11 @@ SECRET_KEY = os.environ.get(
 DEBUG = True
 
 # TESTING (environment variable, or .env for local runs): local/test mode. Notifications are
-# processed synchronously in the request (no Celery broker or worker needed) and the database is
+# processed in background threads (no Celery broker or worker needed) and the database is
 # SQLite. docker-compose sets it False.
 TESTING = os.environ.get("TESTING", "False").strip().lower() in ("1", "true", "yes", "on")
+# ``manage.py test``: with TESTING, tasks then run inline instead of in background threads.
+RUNNING_TESTS = len(sys.argv) > 1 and sys.argv[1] == "test"
 
 ALLOWED_HOSTS = ["*"]
 
@@ -145,6 +148,8 @@ else:
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
             "NAME": os.environ.get("SQLITE_PATH", BASE_DIR / "db.sqlite3"),
+            # Background task threads (TESTING) write alongside requests: wait for locks.
+            "OPTIONS": {"timeout": 20},
         }
     }
 
@@ -201,7 +206,7 @@ CELERY_BROKER_URL = os.environ.get('CELERY_BROKER_URL', '')
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_TIMEZONE = 'Africa/Nairobi'
-# TESTING runs tasks synchronously (see notify/celery.py NotifyTask), so no broker is contacted.
+# TESTING runs tasks in background threads (see notify/celery.py NotifyTask): no broker is contacted.
 
 IDMS_BASE_URL = os.environ.get('IDMS_BASE_URL', '')
 IDMS_TOKEN_URL = os.environ.get('IDMS_TOKEN_URL', '')

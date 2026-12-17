@@ -1,14 +1,36 @@
 import json
 import tempfile
+import threading
+import time
 from unittest import mock
 
 from celery import Task
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from django.test import TestCase, override_settings
+from django.test import TestCase, TransactionTestCase, override_settings
 
 from core.models import Notification, NotificationType, System, Template
 from core.tasks import process_existing_notification
+from notify.celery import app
+
+_attempts: list = []
+
+
+@app.task(bind=True, name="tests.flaky", max_retries=2)
+def flaky(self, fail_times: int):
+    _attempts.append(self.request.retries)
+    if len(_attempts) <= fail_times:
+        raise self.retry(exc=RuntimeError("provider down"), countdown=0)
+    return "ok"
+
+
+def _wait_for(predicate, seconds=5.0):
+    deadline = time.monotonic() + seconds
+    while time.monotonic() < deadline:
+        if predicate():
+            return True
+        time.sleep(0.02)
+    return predicate()
 
 
 class SynchronousWhenTestingTests(TestCase):
@@ -52,6 +74,48 @@ class SynchronousWhenTestingTests(TestCase):
         self.assertEqual(response.status_code, 200, response.content)
         send.assert_called_once()
         self.assertEqual(send.call_args.args[0].recipients, ["254700000002"])
+
+
+@override_settings(TESTING=True, RUNNING_TESTS=False)
+class ThreadedWhenTestingTests(TransactionTestCase):
+    """Local runs (TESTING outside ``manage.py test``): tasks run in background threads."""
+
+    def setUp(self):
+        _attempts.clear()
+
+    def test_retries_run_in_new_threads_until_success(self):
+        with mock.patch.object(Task, "apply_async", wraps=None) as broker:
+            broker.side_effect = AssertionError("broker used")
+            flaky.delay(2)
+            self.assertTrue(_wait_for(lambda: len(_attempts) == 3))
+        self.assertEqual(_attempts, [0, 1, 2])  # request.retries counted like a worker
+
+    def test_stops_after_max_retries(self):
+        flaky.delay(99)
+        self.assertTrue(_wait_for(lambda: len(_attempts) == 3))
+        time.sleep(0.3)
+        self.assertEqual(len(_attempts), 3)  # first run + max_retries=2, then given up
+
+    def test_send_notification_api_answers_before_delivery(self):
+        system = System.objects.create(name="Hifadhi")
+        sms = NotificationType.objects.create(name="sms")
+        Template.objects.create(name="OTP", code="hifadhi_otp_sms", system=system, notification_type=sms,
+                                body="{{ otp }} is your code")
+        release, delivered = threading.Event(), threading.Event()
+
+        def slow_provider(notification):
+            release.wait(5)
+            delivered.set()
+            return True
+
+        with mock.patch("core.tasks.NotificationManager.send_notification", side_effect=slow_provider):
+            response = self.client.post("/api/core/send-notification/", data=json.dumps({
+                "notification_type": "sms", "recipients": ["+254700000002"], "template": "hifadhi_otp_sms",
+                "context": {"otp": "123456"}}), content_type="application/json", HTTP_X_API_KEY=system.api_key)
+            self.assertEqual(response.status_code, 200, response.content)
+            self.assertFalse(delivered.is_set())  # the request did not wait for the provider
+            release.set()
+            self.assertTrue(delivered.wait(5))
 
 
 class ImportTemplatesTests(TestCase):

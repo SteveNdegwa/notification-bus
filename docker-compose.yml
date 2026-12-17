@@ -4,7 +4,7 @@ x-django-env: &django-env
   DJANGO_DEBUG: false
   DJANGO_SETTINGS_MODULE: notify.settings
   DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
-  # Never TESTING in deployments: that would process notifications synchronously and use SQLite.
+  # Never TESTING in deployments: that would process notifications in-process threads and use SQLite.
   TESTING: "False"
 
   DATABASE_DB: ${DATABASE_DB}
