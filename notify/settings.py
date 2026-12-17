@@ -50,7 +50,7 @@ DEBUG = True
 # TESTING (environment variable, or .env for local runs): local/test mode. Notifications are
 # processed in background threads (no Celery broker or worker needed) and the database is
 # SQLite. docker-compose sets it False.
-TESTING = os.environ.get("TESTING", "False").strip().lower() in ("1", "true", "yes", "on")
+TESTING = os.environ.get("TESTING", "True").strip().lower() in ("1", "true", "yes", "on")
 # ``manage.py test``: with TESTING, tasks then run inline instead of in background threads.
 RUNNING_TESTS = len(sys.argv) > 1 and sys.argv[1] == "test"
 
