@@ -1,0 +1,7 @@
+.env
+.venv
+venv
+.idea
+.git
+*.pyc
+db.sqlite3

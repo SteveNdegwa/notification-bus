@@ -18,6 +18,22 @@ from corsheaders.defaults import default_headers
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+def _load_env_file(path: Path) -> None:
+    """Read KEY=VALUE lines from ``.env`` next to manage.py (local development). Variables already
+    set in the real environment win, so docker-compose's TESTING=False is never overridden."""
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.removeprefix("export ").split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip("'\""))
+
+
+_load_env_file(BASE_DIR / ".env")
+
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
@@ -30,8 +46,9 @@ SECRET_KEY = os.environ.get(
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-# TESTING (environment variable): local/test mode. Notifications are processed synchronously in the
-# request (no Celery broker or worker needed) and the database is SQLite. docker-compose sets it False.
+# TESTING (environment variable, or .env for local runs): local/test mode. Notifications are
+# processed synchronously in the request (no Celery broker or worker needed) and the database is
+# SQLite. docker-compose sets it False.
 TESTING = os.environ.get("TESTING", "False").strip().lower() in ("1", "true", "yes", "on")
 
 ALLOWED_HOSTS = ["*"]
