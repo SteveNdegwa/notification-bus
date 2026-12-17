@@ -30,6 +30,10 @@ SECRET_KEY = os.environ.get(
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
+# TESTING (environment variable): local/test mode. Notifications are processed synchronously in the
+# request (no Celery broker or worker needed) and the database is SQLite. docker-compose sets it False.
+TESTING = os.environ.get("TESTING", "False").strip().lower() in ("1", "true", "yes", "on")
+
 ALLOWED_HOSTS = ["*"]
 
 
@@ -97,7 +101,7 @@ CORS_ALLOW_HEADERS = list(default_headers) + [
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
-if os.environ.get("DATABASE_DB"):
+if os.environ.get("DATABASE_DB") and not TESTING:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
@@ -123,7 +127,7 @@ else:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
+            "NAME": os.environ.get("SQLITE_PATH", BASE_DIR / "db.sqlite3"),
         }
     }
 
@@ -180,6 +184,7 @@ CELERY_BROKER_URL = os.environ.get('CELERY_BROKER_URL', '')
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_TIMEZONE = 'Africa/Nairobi'
+# TESTING runs tasks synchronously (see notify/celery.py NotifyTask), so no broker is contacted.
 
 IDMS_BASE_URL = os.environ.get('IDMS_BASE_URL', '')
 IDMS_TOKEN_URL = os.environ.get('IDMS_TOKEN_URL', '')
