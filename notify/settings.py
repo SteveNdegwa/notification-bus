@@ -109,9 +109,14 @@ WSGI_APPLICATION = 'notify.wsgi.application'
 
 CSRF_ALLOWED_HOSTS = ["*"]
 
+# Comma separated; set per environment by infra (DJANGO_CSRF_TRUSTED_ORIGINS).
 CSRF_TRUSTED_ORIGINS = [
-    "https://notify.solumaxventures.com",
-    "https://stage-notify.solumaxventures.com"
+    origin.strip()
+    for origin in (
+        os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS")
+        or "https://notify.tanzira.co.ke,https://stage-notify.tanzira.co.ke"
+    ).split(",")
+    if origin.strip()
 ]
 
 CORS_ALLOW_HEADERS = list(default_headers) + [

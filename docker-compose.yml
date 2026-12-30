@@ -4,6 +4,7 @@ x-django-env: &django-env
   DJANGO_DEBUG: false
   DJANGO_SETTINGS_MODULE: notify.settings
   DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
+  DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS}
   # Never TESTING in deployments: that would process notifications in-process threads and use SQLite.
   TESTING: "False"
 
