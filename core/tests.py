@@ -1,3 +1,4 @@
+import io
 import json
 import tempfile
 import threading
@@ -9,7 +10,9 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase, TransactionTestCase, override_settings
 
-from core.models import Notification, NotificationType, System, Template
+from core.models import (
+    Notification, NotificationType, Provider, ProviderConfig, ProviderConfigEntry, System, Template,
+)
 from core.tasks import process_existing_notification
 from notify.celery import app
 
@@ -149,3 +152,38 @@ class ImportTemplatesTests(TestCase):
         with self.assertRaises(CommandError):
             call_command("import_templates", self.write({"system": "Hifadhi", "templates": [
                 {"code": "x", "notification_type": "email", "body": "no subject"}]}))
+
+
+class LoadInitialDataTests(TestCase):
+    def load(self):
+        call_command("load_initial_data", stdout=io.StringIO())
+
+    def test_loads_everything_once_into_an_empty_database(self):
+        self.load()
+        counts = [m.objects.count() for m in (System, Provider, ProviderConfig, ProviderConfigEntry, Template)]
+        self.assertTrue(all(counts))
+        self.load()
+        self.assertEqual(
+            counts, [m.objects.count() for m in (System, Provider, ProviderConfig, ProviderConfigEntry, Template)])
+
+    def test_adds_missing_records_and_keeps_existing_ones(self):
+        # Same names as the fixture, but created here, so with different IDs.
+        email = NotificationType.objects.create(name="email", description="mine")
+        system = System.objects.create(name="Hifadhi", api_key="live-key")
+        Template.objects.create(name="Edited", code="hifadhi_otp_email", system=system, notification_type=email,
+                                subject="Edited", body="Edited")
+        self.load()
+        email.refresh_from_db()
+        system.refresh_from_db()
+        self.assertEqual((email.description, system.api_key), ("mine", "live-key"))
+        self.assertEqual(Template.objects.get(code="hifadhi_otp_email").body, "Edited")
+        self.assertEqual(System.objects.count(), 1)
+        self.assertGreater(Template.objects.filter(system=system).count(), 1)
+        self.assertEqual(Provider.objects.get(slug="gmail-smtp-server").notification_type, email)
+
+    def test_restores_only_the_missing_record(self):
+        self.load()
+        total = Template.objects.count()
+        Template.objects.filter(code="hifadhi_otp_sms").delete()
+        self.load()
+        self.assertEqual(Template.objects.count(), total)
