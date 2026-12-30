@@ -1,0 +1,587 @@
+[
+{
+  "model": "core.notificationtype",
+  "pk": "117040a9-a963-40ac-b573-eaffd70e6bed",
+  "fields": {
+    "date_created": "2026-12-17T19:38:57.750Z",
+    "date_modified": "2026-12-17T19:38:57.750Z",
+    "name": "email",
+    "description": "Email notifications"
+  }
+},
+{
+  "model": "core.notificationtype",
+  "pk": "4097cf00-4fb3-4355-8c4d-c07f5418e6be",
+  "fields": {
+    "date_created": "2026-12-17T19:39:07.848Z",
+    "date_modified": "2026-12-17T19:39:07.848Z",
+    "name": "sms",
+    "description": "SMS notifications"
+  }
+},
+{
+  "model": "core.system",
+  "pk": "3d21a312-bc0c-41b7-bb3b-0fdfe0641650",
+  "fields": {
+    "date_created": "2026-12-17T19:37:31.801Z",
+    "date_modified": "2026-12-17T19:37:31.801Z",
+    "name": "Hifadhi",
+    "description": "Hifadhi autobackup system",
+    "api_key": "rNNVSYkgPApRbIRA86U-ZGGfJ7HPFU6prqestCx-wowe984VWgXzIA",
+    "is_active": true,
+    "is_internal": false,
+    "email_signature": "",
+    "sms_signature": "",
+    "callback_enabled": false,
+    "webhook_url": null
+  }
+},
+{
+  "model": "core.provider",
+  "pk": "81c99a27-4022-4c84-b711-bc8215b89734",
+  "fields": {
+    "date_created": "2026-12-17T19:40:41.023Z",
+    "date_modified": "2026-12-17T19:40:41.023Z",
+    "name": "Gmail SMTP Server",
+    "description": "Gmail SMTP Server",
+    "notification_type": "117040a9-a963-40ac-b573-eaffd70e6bed",
+    "organization_remote_codes": [],
+    "slug": "gmail-smtp-server",
+    "priority": null,
+    "class_name": "GmailSMTPServer",
+    "callback_verification_config": {},
+    "sends_callbacks": false,
+    "verify_callback_signature": false,
+    "is_active": true,
+    "systems": []
+  }
+},
+{
+  "model": "core.provider",
+  "pk": "a484f9bb-67c5-45f0-855c-706a23604615",
+  "fields": {
+    "date_created": "2026-12-17T19:44:34.454Z",
+    "date_modified": "2026-12-17T19:44:34.454Z",
+    "name": "Belio New Sms Provider",
+    "description": "Belio New Sms Provider",
+    "notification_type": "4097cf00-4fb3-4355-8c4d-c07f5418e6be",
+    "organization_remote_codes": [],
+    "slug": "belio-new-sms-provider",
+    "priority": null,
+    "class_name": "BelioSmsNewProvider",
+    "callback_verification_config": {},
+    "sends_callbacks": false,
+    "verify_callback_signature": false,
+    "is_active": true,
+    "systems": []
+  }
+},
+{
+  "model": "core.providerconfigdefinition",
+  "pk": "4796008e-2b68-4cc7-88b9-0d9cc79c2ca5",
+  "fields": {
+    "date_created": "2026-12-17T19:44:34.456Z",
+    "date_modified": "2026-12-17T19:44:34.456Z",
+    "provider": "a484f9bb-67c5-45f0-855c-706a23604615",
+    "name": "Callback url",
+    "key": "callback_url",
+    "value_type": "string",
+    "description": ""
+  }
+},
+{
+  "model": "core.providerconfigdefinition",
+  "pk": "5f5ae43a-c46b-4afc-bd4b-39b63929ba4d",
+  "fields": {
+    "date_created": "2026-12-17T19:40:41.027Z",
+    "date_modified": "2026-12-17T19:40:41.027Z",
+    "provider": "81c99a27-4022-4c84-b711-bc8215b89734",
+    "name": "Port",
+    "key": "port",
+    "value_type": "string",
+    "description": ""
+  }
+},
+{
+  "model": "core.providerconfigdefinition",
+  "pk": "9a4d503a-9e1a-4b15-a18f-ea7409b36a06",
+  "fields": {
+    "date_created": "2026-12-17T19:44:34.456Z",
+    "date_modified": "2026-12-17T19:44:34.456Z",
+    "provider": "a484f9bb-67c5-45f0-855c-706a23604615",
+    "name": "Sms service id",
+    "key": "sms_service_id",
+    "value_type": "string",
+    "description": ""
+  }
+},
+{
+  "model": "core.providerconfigdefinition",
+  "pk": "b95b2bdc-01da-4183-bfdd-e9686ca4c228",
+  "fields": {
+    "date_created": "2026-12-17T19:40:41.026Z",
+    "date_modified": "2026-12-17T19:40:41.026Z",
+    "provider": "81c99a27-4022-4c84-b711-bc8215b89734",
+    "name": "Password",
+    "key": "password",
+    "value_type": "string",
+    "description": ""
+  }
+},
+{
+  "model": "core.providerconfigdefinition",
+  "pk": "bba0833d-35bd-4b5d-b650-a8a9b6433629",
+  "fields": {
+    "date_created": "2026-12-17T19:44:34.456Z",
+    "date_modified": "2026-12-17T19:44:34.456Z",
+    "provider": "a484f9bb-67c5-45f0-855c-706a23604615",
+    "name": "Api base url",
+    "key": "api_base_url",
+    "value_type": "string",
+    "description": ""
+  }
+},
+{
+  "model": "core.providerconfigdefinition",
+  "pk": "c1212969-c6b1-48de-98e6-ee0eaa3d4140",
+  "fields": {
+    "date_created": "2026-12-17T19:40:41.026Z",
+    "date_modified": "2026-12-17T19:40:41.026Z",
+    "provider": "81c99a27-4022-4c84-b711-bc8215b89734",
+    "name": "Host",
+    "key": "host",
+    "value_type": "string",
+    "description": ""
+  }
+},
+{
+  "model": "core.providerconfigdefinition",
+  "pk": "d9f88929-3d81-402e-9408-013f63e5964d",
+  "fields": {
+    "date_created": "2026-12-17T19:44:34.456Z",
+    "date_modified": "2026-12-17T19:44:34.456Z",
+    "provider": "a484f9bb-67c5-45f0-855c-706a23604615",
+    "name": "Auth url",
+    "key": "auth_url",
+    "value_type": "string",
+    "description": ""
+  }
+},
+{
+  "model": "core.providerconfigdefinition",
+  "pk": "f22face2-6ace-479c-88b0-b25e3d02300d",
+  "fields": {
+    "date_created": "2026-12-17T19:40:41.027Z",
+    "date_modified": "2026-12-17T19:40:41.027Z",
+    "provider": "81c99a27-4022-4c84-b711-bc8215b89734",
+    "name": "Sender",
+    "key": "sender",
+    "value_type": "string",
+    "description": ""
+  }
+},
+{
+  "model": "core.providerconfigdefinition",
+  "pk": "f36bd9e0-71c2-43de-88a5-0308f2e0ec35",
+  "fields": {
+    "date_created": "2026-12-17T19:44:34.456Z",
+    "date_modified": "2026-12-17T19:44:34.456Z",
+    "provider": "a484f9bb-67c5-45f0-855c-706a23604615",
+    "name": "Client id",
+    "key": "client_id",
+    "value_type": "string",
+    "description": ""
+  }
+},
+{
+  "model": "core.providerconfigdefinition",
+  "pk": "fcd71a5b-1916-41a8-8d23-ca31ba79be96",
+  "fields": {
+    "date_created": "2026-12-17T19:44:34.456Z",
+    "date_modified": "2026-12-17T19:44:34.456Z",
+    "provider": "a484f9bb-67c5-45f0-855c-706a23604615",
+    "name": "Client secret",
+    "key": "client_secret",
+    "value_type": "string",
+    "description": ""
+  }
+},
+{
+  "model": "core.providerconfig",
+  "pk": "0c410060-5711-4f69-bb0a-b2af7cfcb6e4",
+  "fields": {
+    "date_created": "2026-12-17T19:46:25.941Z",
+    "date_modified": "2026-12-17T19:46:25.941Z",
+    "name": "New Belio - Sender ID (Spincrunch)",
+    "description": "Config for sending belio sms notifications with Sender ID Spincrunch",
+    "provider": "a484f9bb-67c5-45f0-855c-706a23604615",
+    "organization_remote_codes": [],
+    "priority": 0,
+    "is_active": true,
+    "systems": []
+  }
+},
+{
+  "model": "core.providerconfig",
+  "pk": "7416edcc-f09f-4530-8d75-97d8a7ae14ab",
+  "fields": {
+    "date_created": "2026-12-17T19:42:28.157Z",
+    "date_modified": "2026-12-17T19:42:28.157Z",
+    "name": "Gmail - spinmobileltd@gmail.com",
+    "description": "Config for sending gmail notifications as spinmobileltd@gmail.com",
+    "provider": "81c99a27-4022-4c84-b711-bc8215b89734",
+    "organization_remote_codes": [],
+    "priority": 0,
+    "is_active": true,
+    "systems": []
+  }
+},
+{
+  "model": "core.providerconfigentry",
+  "pk": "024f1419-62bc-41b2-bc85-8434de588f2e",
+  "fields": {
+    "date_created": "2026-12-17T19:46:25.944Z",
+    "date_modified": "2026-12-17T19:46:25.944Z",
+    "provider_config": "0c410060-5711-4f69-bb0a-b2af7cfcb6e4",
+    "definition": "9a4d503a-9e1a-4b15-a18f-ea7409b36a06",
+    "value": "d35cf2c4-755c-4795-b791-1f23ccc7c091"
+  }
+},
+{
+  "model": "core.providerconfigentry",
+  "pk": "0e287f3b-5b65-4378-8941-d690390b260d",
+  "fields": {
+    "date_created": "2026-12-17T19:42:28.159Z",
+    "date_modified": "2026-12-17T19:42:28.159Z",
+    "provider_config": "7416edcc-f09f-4530-8d75-97d8a7ae14ab",
+    "definition": "c1212969-c6b1-48de-98e6-ee0eaa3d4140",
+    "value": "smtp.gmail.com"
+  }
+},
+{
+  "model": "core.providerconfigentry",
+  "pk": "12bcfd1c-fdb5-4392-b3f7-215aa67ba972",
+  "fields": {
+    "date_created": "2026-12-17T19:42:28.159Z",
+    "date_modified": "2026-12-17T19:42:28.159Z",
+    "provider_config": "7416edcc-f09f-4530-8d75-97d8a7ae14ab",
+    "definition": "b95b2bdc-01da-4183-bfdd-e9686ca4c228",
+    "value": "wdhkmsfjsfuswceq"
+  }
+},
+{
+  "model": "core.providerconfigentry",
+  "pk": "4915debe-3a43-48f0-b6c1-142ccdbc50dd",
+  "fields": {
+    "date_created": "2026-12-17T19:46:25.943Z",
+    "date_modified": "2026-12-17T19:46:25.943Z",
+    "provider_config": "0c410060-5711-4f69-bb0a-b2af7cfcb6e4",
+    "definition": "f36bd9e0-71c2-43de-88a5-0308f2e0ec35",
+    "value": "25fb5a77-3e18-4493-819c-f79b1263d317"
+  }
+},
+{
+  "model": "core.providerconfigentry",
+  "pk": "4e1e6e01-5ee9-44cb-aa58-a16015b547d0",
+  "fields": {
+    "date_created": "2026-12-17T19:46:25.944Z",
+    "date_modified": "2026-12-17T19:46:25.944Z",
+    "provider_config": "0c410060-5711-4f69-bb0a-b2af7cfcb6e4",
+    "definition": "fcd71a5b-1916-41a8-8d23-ca31ba79be96",
+    "value": "blsec_y2LFJgAM0VPaakDNayXV4L48bdg879H5hfLS91td"
+  }
+},
+{
+  "model": "core.providerconfigentry",
+  "pk": "63331d26-c420-49eb-9123-436e0e6df8ad",
+  "fields": {
+    "date_created": "2026-12-17T19:42:28.159Z",
+    "date_modified": "2026-12-17T19:42:28.159Z",
+    "provider_config": "7416edcc-f09f-4530-8d75-97d8a7ae14ab",
+    "definition": "5f5ae43a-c46b-4afc-bd4b-39b63929ba4d",
+    "value": "587"
+  }
+},
+{
+  "model": "core.providerconfigentry",
+  "pk": "6ded2f05-7af0-43b9-b555-eaaf0069deff",
+  "fields": {
+    "date_created": "2026-12-17T19:46:25.943Z",
+    "date_modified": "2026-12-17T19:46:25.943Z",
+    "provider_config": "0c410060-5711-4f69-bb0a-b2af7cfcb6e4",
+    "definition": "4796008e-2b68-4cc7-88b9-0d9cc79c2ca5",
+    "value": "http://localhost:9000/api/core/callbacks/sms/simple-api/"
+  }
+},
+{
+  "model": "core.providerconfigentry",
+  "pk": "7e46e1e9-3f70-481f-8f83-1c006f66ea6e",
+  "fields": {
+    "date_created": "2026-12-17T19:42:28.159Z",
+    "date_modified": "2026-12-17T19:42:28.159Z",
+    "provider_config": "7416edcc-f09f-4530-8d75-97d8a7ae14ab",
+    "definition": "f22face2-6ace-479c-88b0-b25e3d02300d",
+    "value": "spinmobileltd@gmail.com"
+  }
+},
+{
+  "model": "core.providerconfigentry",
+  "pk": "a4c5aa0e-1c74-4f80-8d73-cd0939ba52c1",
+  "fields": {
+    "date_created": "2026-12-17T19:46:25.943Z",
+    "date_modified": "2026-12-17T19:46:25.943Z",
+    "provider_config": "0c410060-5711-4f69-bb0a-b2af7cfcb6e4",
+    "definition": "bba0833d-35bd-4b5d-b650-a8a9b6433629",
+    "value": "https://api.belio.co.ke"
+  }
+},
+{
+  "model": "core.providerconfigentry",
+  "pk": "d9186c07-47d9-43f3-9ebd-27dfd2e70217",
+  "fields": {
+    "date_created": "2026-12-17T19:46:25.943Z",
+    "date_modified": "2026-12-17T19:46:25.943Z",
+    "provider_config": "0c410060-5711-4f69-bb0a-b2af7cfcb6e4",
+    "definition": "d9f88929-3d81-402e-9408-013f63e5964d",
+    "value": "https://account.belio.co.ke/realms/api/protocol/openid-connect/token"
+  }
+},
+{
+  "model": "core.template",
+  "pk": "0fe24d4b-5533-43dc-8ca4-31fe675f74a1",
+  "fields": {
+    "date_created": "2026-12-17T21:13:20.403Z",
+    "date_modified": "2026-12-17T21:13:20.404Z",
+    "description": "A storage failed (connection or write error)",
+    "name": "Hifadhi: storage_error (email)",
+    "code": "hifadhi_storage_error_email",
+    "system": "3d21a312-bc0c-41b7-bb3b-0fdfe0641650",
+    "organization_remote_code": "",
+    "notification_type": "117040a9-a963-40ac-b573-eaffd70e6bed",
+    "subject": "Storage '{{ storage }}' ({{ organisation }}) is failing",
+    "body": "<!doctype html><html><body style=\\\"margin:0;background:#f4f6f8;font-family:Segoe UI,Arial,sans-serif\\\"><table width=\\\"100%\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\"><tr><td align=\\\"center\\\" style=\\\"padding:24px\\\"><table width=\\\"560\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" style=\\\"background:#fff;border-radius:12px;padding:28px;color:#1f2937\\\"><tr><td style=\\\"font-size:20px;font-weight:700;color:#0f766e;padding-bottom:12px\\\">{{ platform }}</td></tr><tr><td style=\\\"font-size:15px;line-height:1.55\\\"><p>Hello{% if name %} {{ name }}{% endif %},</p><p>The storage <b>{{ storage }}</b> of <b>{{ organisation }}</b> returned an error on {{ when }}:</p><p style='background:#fef2f2;color:#991b1b;padding:10px 12px;border-radius:8px'>{{ error }}</p><p>Uploads use the next storage by priority while this one is failing (if fallback is on). Check the storage under <a href='{{ link }}'>Storage destinations</a>.</p></td></tr></table><p style=\\\"color:#9ca3af;font-size:12px\\\">Sent by {{ platform }} · secure backups for your organisation</p></td></tr></table></body></html>",
+    "is_active": true
+  }
+},
+{
+  "model": "core.template",
+  "pk": "3fa2d890-f293-4fae-8a1a-f2d6b54f6299",
+  "fields": {
+    "date_created": "2026-12-17T21:08:25.521Z",
+    "date_modified": "2026-12-17T21:08:25.521Z",
+    "description": "Account created after accepting an invitation",
+    "name": "Hifadhi: welcome (email)",
+    "code": "hifadhi_welcome_email",
+    "system": "3d21a312-bc0c-41b7-bb3b-0fdfe0641650",
+    "organization_remote_code": "",
+    "notification_type": "117040a9-a963-40ac-b573-eaffd70e6bed",
+    "subject": "Welcome to {{ platform }}",
+    "body": "<!doctype html><html><body style=\\\"margin:0;background:#f4f6f8;font-family:Segoe UI,Arial,sans-serif\\\"><table width=\\\"100%\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\"><tr><td align=\\\"center\\\" style=\\\"padding:24px\\\"><table width=\\\"560\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" style=\\\"background:#fff;border-radius:12px;padding:28px;color:#1f2937\\\"><tr><td style=\\\"font-size:20px;font-weight:700;color:#0f766e;padding-bottom:12px\\\">{{ platform }}</td></tr><tr><td style=\\\"font-size:15px;line-height:1.55\\\"><p>Hello {{ name }},</p><p>Your account in <b>{{ organisation }}</b> is ready. Sign in at <a href='{{ link }}'>{{ link }}</a>.</p></td></tr></table><p style=\\\"color:#9ca3af;font-size:12px\\\">Sent by {{ platform }} · secure backups for your organisation</p></td></tr></table></body></html>",
+    "is_active": true
+  }
+},
+{
+  "model": "core.template",
+  "pk": "545724fa-18c4-4a8a-bb7f-7978771b50b2",
+  "fields": {
+    "date_created": "2026-12-17T21:10:12.135Z",
+    "date_modified": "2026-12-17T21:10:12.135Z",
+    "description": "Security notice: email or phone changed",
+    "name": "Hifadhi: contact_changed (email)",
+    "code": "hifadhi_contact_changed_email",
+    "system": "3d21a312-bc0c-41b7-bb3b-0fdfe0641650",
+    "organization_remote_code": "",
+    "notification_type": "117040a9-a963-40ac-b573-eaffd70e6bed",
+    "subject": "Your {{ platform }} {{ field }} was changed",
+    "body": "<!doctype html><html><body style=\\\"margin:0;background:#f4f6f8;font-family:Segoe UI,Arial,sans-serif\\\"><table width=\\\"100%\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\"><tr><td align=\\\"center\\\" style=\\\"padding:24px\\\"><table width=\\\"560\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" style=\\\"background:#fff;border-radius:12px;padding:28px;color:#1f2937\\\"><tr><td style=\\\"font-size:20px;font-weight:700;color:#0f766e;padding-bottom:12px\\\">{{ platform }}</td></tr><tr><td style=\\\"font-size:15px;line-height:1.55\\\"><p>Hello {{ name }},</p><p>Your {{ field }} was changed to {{ value }} on {{ when }}. If this wasn't you, contact your administrator immediately.</p></td></tr></table><p style=\\\"color:#9ca3af;font-size:12px\\\">Sent by {{ platform }} · secure backups for your organisation</p></td></tr></table></body></html>",
+    "is_active": true
+  }
+},
+{
+  "model": "core.template",
+  "pk": "76bacd0d-fdb8-4111-a5b5-53866f60ac84",
+  "fields": {
+    "date_created": "2026-12-17T21:05:28.175Z",
+    "date_modified": "2026-12-17T21:05:28.175Z",
+    "description": "One-time code for sign-in or verification",
+    "name": "Hifadhi: otp (email)",
+    "code": "hifadhi_otp_email",
+    "system": "3d21a312-bc0c-41b7-bb3b-0fdfe0641650",
+    "organization_remote_code": "",
+    "notification_type": "117040a9-a963-40ac-b573-eaffd70e6bed",
+    "subject": "{{ platform }} verification code: {{ otp }}",
+    "body": "<!doctype html><html><body style=\\\"margin:0;background:#f4f6f8;font-family:Segoe UI,Arial,sans-serif\\\"><table width=\\\"100%\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\"><tr><td align=\\\"center\\\" style=\\\"padding:24px\\\"><table width=\\\"560\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" style=\\\"background:#fff;border-radius:12px;padding:28px;color:#1f2937\\\"><tr><td style=\\\"font-size:20px;font-weight:700;color:#0f766e;padding-bottom:12px\\\">{{ platform }}</td></tr><tr><td style=\\\"font-size:15px;line-height:1.55\\\"><p>Hello{% if name %} {{ name }}{% endif %},</p><p>Your {{ platform }} {{ purpose_label }} code is:</p><p style='font-size:28px;letter-spacing:6px;font-weight:700'>{{ otp }}</p><p>It expires in {{ minutes }} minutes. If you did not request it, you can ignore this email.</p></td></tr></table><p style=\\\"color:#9ca3af;font-size:12px\\\">Sent by {{ platform }} · secure backups for your organisation</p></td></tr></table></body></html>",
+    "is_active": true
+  }
+},
+{
+  "model": "core.template",
+  "pk": "7987824b-c6b2-406b-a4ff-1ebfb52529d5",
+  "fields": {
+    "date_created": "2026-12-17T21:16:45.052Z",
+    "date_modified": "2026-12-17T21:16:45.052Z",
+    "description": "Security notice: password changed",
+    "name": "Hifadhi: password_changed (SMS)",
+    "code": "hifadhi_password_changed_sms",
+    "system": "3d21a312-bc0c-41b7-bb3b-0fdfe0641650",
+    "organization_remote_code": "",
+    "notification_type": "4097cf00-4fb3-4355-8c4d-c07f5418e6be",
+    "subject": "",
+    "body": "Your {{ platform }} password was changed. If this wasn't you, contact your administrator.",
+    "is_active": true
+  }
+},
+{
+  "model": "core.template",
+  "pk": "96579b8f-aa62-43f5-a132-484b050f1f08",
+  "fields": {
+    "date_created": "2026-12-17T21:11:19.899Z",
+    "date_modified": "2026-12-17T21:11:19.899Z",
+    "description": "Account disabled by an administrator",
+    "name": "Hifadhi: account_disabled (email)",
+    "code": "hifadhi_account_disabled_email",
+    "system": "3d21a312-bc0c-41b7-bb3b-0fdfe0641650",
+    "organization_remote_code": "",
+    "notification_type": "117040a9-a963-40ac-b573-eaffd70e6bed",
+    "subject": "Your {{ platform }} account was disabled",
+    "body": "<!doctype html><html><body style=\\\"margin:0;background:#f4f6f8;font-family:Segoe UI,Arial,sans-serif\\\"><table width=\\\"100%\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\"><tr><td align=\\\"center\\\" style=\\\"padding:24px\\\"><table width=\\\"560\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" style=\\\"background:#fff;border-radius:12px;padding:28px;color:#1f2937\\\"><tr><td style=\\\"font-size:20px;font-weight:700;color:#0f766e;padding-bottom:12px\\\">{{ platform }}</td></tr><tr><td style=\\\"font-size:15px;line-height:1.55\\\"><p>Hello {{ name }},</p><p>Your account was disabled by an administrator.</p></td></tr></table><p style=\\\"color:#9ca3af;font-size:12px\\\">Sent by {{ platform }} · secure backups for your organisation</p></td></tr></table></body></html>",
+    "is_active": true
+  }
+},
+{
+  "model": "core.template",
+  "pk": "9d64c03d-3d62-4faf-bc81-ec0a90c2467e",
+  "fields": {
+    "date_created": "2026-12-17T21:14:09.200Z",
+    "date_modified": "2026-12-17T21:14:09.200Z",
+    "description": "A server storage is running low on space",
+    "name": "Hifadhi: storage_low_space (email)",
+    "code": "hifadhi_storage_low_space_email",
+    "system": "3d21a312-bc0c-41b7-bb3b-0fdfe0641650",
+    "organization_remote_code": "",
+    "notification_type": "117040a9-a963-40ac-b573-eaffd70e6bed",
+    "subject": "Storage '{{ storage }}' is running low on space ({{ free }} left)",
+    "body": "<!doctype html><html><body style=\\\"margin:0;background:#f4f6f8;font-family:Segoe UI,Arial,sans-serif\\\"><table width=\\\"100%\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\"><tr><td align=\\\"center\\\" style=\\\"padding:24px\\\"><table width=\\\"560\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" style=\\\"background:#fff;border-radius:12px;padding:28px;color:#1f2937\\\"><tr><td style=\\\"font-size:20px;font-weight:700;color:#0f766e;padding-bottom:12px\\\">{{ platform }}</td></tr><tr><td style=\\\"font-size:15px;line-height:1.55\\\"><p>Hello{% if name %} {{ name }}{% endif %},</p><p>The server storage <b>{{ storage }}</b> of <b>{{ organisation }}</b> has <b>{{ free }}</b> free of {{ capacity }} ({{ percent_free }}% free), below the alert level of {{ threshold }}.</p><p>Free up space or add capacity soon to keep backups running. <a href='{{ link }}'>Open Storage destinations</a></p></td></tr></table><p style=\\\"color:#9ca3af;font-size:12px\\\">Sent by {{ platform }} · secure backups for your organisation</p></td></tr></table></body></html>",
+    "is_active": true
+  }
+},
+{
+  "model": "core.template",
+  "pk": "b09daa57-37a5-4d7a-89f0-381780f879ae",
+  "fields": {
+    "date_created": "2026-12-17T21:09:14.290Z",
+    "date_modified": "2026-12-17T21:09:14.290Z",
+    "description": "Security notice: password changed",
+    "name": "Hifadhi: password_changed (email)",
+    "code": "hifadhi_password_changed_email",
+    "system": "3d21a312-bc0c-41b7-bb3b-0fdfe0641650",
+    "organization_remote_code": "",
+    "notification_type": "117040a9-a963-40ac-b573-eaffd70e6bed",
+    "subject": "Your {{ platform }} password was changed",
+    "body": "<!doctype html><html><body style=\\\"margin:0;background:#f4f6f8;font-family:Segoe UI,Arial,sans-serif\\\"><table width=\\\"100%\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\"><tr><td align=\\\"center\\\" style=\\\"padding:24px\\\"><table width=\\\"560\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" style=\\\"background:#fff;border-radius:12px;padding:28px;color:#1f2937\\\"><tr><td style=\\\"font-size:20px;font-weight:700;color:#0f766e;padding-bottom:12px\\\">{{ platform }}</td></tr><tr><td style=\\\"font-size:15px;line-height:1.55\\\"><p>Hello {{ name }},</p><p>Your password was changed on {{ when }}. If this wasn't you, contact your administrator immediately.</p></td></tr></table><p style=\\\"color:#9ca3af;font-size:12px\\\">Sent by {{ platform }} · secure backups for your organisation</p></td></tr></table></body></html>",
+    "is_active": true
+  }
+},
+{
+  "model": "core.template",
+  "pk": "bc8caab8-cbaf-4e88-b598-3b39b03a3e4c",
+  "fields": {
+    "date_created": "2026-12-17T21:15:08.303Z",
+    "date_modified": "2026-12-17T21:15:08.303Z",
+    "description": "A server storage is full - uploads to it stop",
+    "name": "Hifadhi: storage_full (email)",
+    "code": "hifadhi_storage_full_email",
+    "system": "3d21a312-bc0c-41b7-bb3b-0fdfe0641650",
+    "organization_remote_code": "",
+    "notification_type": "117040a9-a963-40ac-b573-eaffd70e6bed",
+    "subject": "Storage '{{ storage }}' is full",
+    "body": "<!doctype html><html><body style=\\\"margin:0;background:#f4f6f8;font-family:Segoe UI,Arial,sans-serif\\\"><table width=\\\"100%\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\"><tr><td align=\\\"center\\\" style=\\\"padding:24px\\\"><table width=\\\"560\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" style=\\\"background:#fff;border-radius:12px;padding:28px;color:#1f2937\\\"><tr><td style=\\\"font-size:20px;font-weight:700;color:#0f766e;padding-bottom:12px\\\">{{ platform }}</td></tr><tr><td style=\\\"font-size:15px;line-height:1.55\\\"><p>Hello{% if name %} {{ name }}{% endif %},</p><p>The server storage <b>{{ storage }}</b> of <b>{{ organisation }}</b> is <b>full</b> ({{ free }} free of {{ capacity }}). New uploads skip it and go to the next storage by priority; if there is none, backups will fail.</p><p><a href='{{ link }}'>Open Storage destinations</a></p></td></tr></table><p style=\\\"color:#9ca3af;font-size:12px\\\">Sent by {{ platform }} · secure backups for your organisation</p></td></tr></table></body></html>",
+    "is_active": true
+  }
+},
+{
+  "model": "core.template",
+  "pk": "d12816f8-c249-41f3-a545-97cd19d4004f",
+  "fields": {
+    "date_created": "2026-12-17T21:06:38.259Z",
+    "date_modified": "2026-12-17T21:06:38.259Z",
+    "description": "Passwordless sign-in link",
+    "name": "Hifadhi: magic_link (email)",
+    "code": "hifadhi_magic_link_email",
+    "system": "3d21a312-bc0c-41b7-bb3b-0fdfe0641650",
+    "organization_remote_code": "",
+    "notification_type": "117040a9-a963-40ac-b573-eaffd70e6bed",
+    "subject": "Your {{ platform }} sign-in link",
+    "body": "<!doctype html><html><body style=\\\"margin:0;background:#f4f6f8;font-family:Segoe UI,Arial,sans-serif\\\"><table width=\\\"100%\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\"><tr><td align=\\\"center\\\" style=\\\"padding:24px\\\"><table width=\\\"560\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" style=\\\"background:#fff;border-radius:12px;padding:28px;color:#1f2937\\\"><tr><td style=\\\"font-size:20px;font-weight:700;color:#0f766e;padding-bottom:12px\\\">{{ platform }}</td></tr><tr><td style=\\\"font-size:15px;line-height:1.55\\\"><p>Hello {{ name }},</p><p>Click the button below to sign in to {{ platform }}{% if client == 'AGENT' %} on your desktop app{% endif %}.</p><p><a href='{{ link }}' style='background:#0f766e;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block'>Sign in</a></p><p>This link expires in {{ minutes }} minutes and can be used once.</p><p style='color:#666;font-size:12px'>Requested from {{ ip }}. If this wasn't you, ignore this email.</p></td></tr></table><p style=\\\"color:#9ca3af;font-size:12px\\\">Sent by {{ platform }} · secure backups for your organisation</p></td></tr></table></body></html>",
+    "is_active": true
+  }
+},
+{
+  "model": "core.template",
+  "pk": "d4f6cca3-509b-4638-a084-620857cd051c",
+  "fields": {
+    "date_created": "2026-12-17T21:17:19.298Z",
+    "date_modified": "2026-12-17T21:17:19.298Z",
+    "description": "Security notice: email or phone changed",
+    "name": "Hifadhi: contact_changed (SMS)",
+    "code": "hifadhi_contact_changed_sms",
+    "system": "3d21a312-bc0c-41b7-bb3b-0fdfe0641650",
+    "organization_remote_code": "",
+    "notification_type": "4097cf00-4fb3-4355-8c4d-c07f5418e6be",
+    "subject": "",
+    "body": "Your {{ platform }} {{ field }} was changed. If this wasn't you, contact your administrator.",
+    "is_active": true
+  }
+},
+{
+  "model": "core.template",
+  "pk": "e6e9d02d-321f-415b-ae8a-635771afb19d",
+  "fields": {
+    "date_created": "2026-12-17T21:12:26.633Z",
+    "date_modified": "2026-12-17T21:12:26.633Z",
+    "description": "A backup run failed or finished with errors",
+    "name": "Hifadhi: backup_failed (email)",
+    "code": "hifadhi_backup_failed_email",
+    "system": "3d21a312-bc0c-41b7-bb3b-0fdfe0641650",
+    "organization_remote_code": "",
+    "notification_type": "117040a9-a963-40ac-b573-eaffd70e6bed",
+    "subject": "Backup '{{ rule }}' needs attention",
+    "body": "<!doctype html><html><body style=\\\"margin:0;background:#f4f6f8;font-family:Segoe UI,Arial,sans-serif\\\"><table width=\\\"100%\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\"><tr><td align=\\\"center\\\" style=\\\"padding:24px\\\"><table width=\\\"560\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" style=\\\"background:#fff;border-radius:12px;padding:28px;color:#1f2937\\\"><tr><td style=\\\"font-size:20px;font-weight:700;color:#0f766e;padding-bottom:12px\\\">{{ platform }}</td></tr><tr><td style=\\\"font-size:15px;line-height:1.55\\\"><p>Hello {{ name }},</p><p>The backup <b>{{ rule }}</b> on {{ device }} finished with status <b>{{ status }}</b>: {{ summary }}</p></td></tr></table><p style=\\\"color:#9ca3af;font-size:12px\\\">Sent by {{ platform }} · secure backups for your organisation</p></td></tr></table></body></html>",
+    "is_active": true
+  }
+},
+{
+  "model": "core.template",
+  "pk": "e7b0de47-f31d-4809-a519-24a800720f13",
+  "fields": {
+    "date_created": "2026-12-17T21:07:26.166Z",
+    "date_modified": "2026-12-17T21:07:26.166Z",
+    "description": "Invitation to join an organisation",
+    "name": "Hifadhi: invitation (email)",
+    "code": "hifadhi_invitation_email",
+    "system": "3d21a312-bc0c-41b7-bb3b-0fdfe0641650",
+    "organization_remote_code": "",
+    "notification_type": "117040a9-a963-40ac-b573-eaffd70e6bed",
+    "subject": "You're invited to {{ organisation }} on {{ platform }}",
+    "body": "<!doctype html><html><body style=\\\"margin:0;background:#f4f6f8;font-family:Segoe UI,Arial,sans-serif\\\"><table width=\\\"100%\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\"><tr><td align=\\\"center\\\" style=\\\"padding:24px\\\"><table width=\\\"560\\\" cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" style=\\\"background:#fff;border-radius:12px;padding:28px;color:#1f2937\\\"><tr><td style=\\\"font-size:20px;font-weight:700;color:#0f766e;padding-bottom:12px\\\">{{ platform }}</td></tr><tr><td style=\\\"font-size:15px;line-height:1.55\\\"><p>Hello,</p><p>{{ inviter }} invited you to join <b>{{ organisation }}</b> on {{ platform }} as <b>{{ role }}</b>.</p>{% if message %}<blockquote>{{ message }}</blockquote>{% endif %}<p><a href='{{ link }}' style='background:#0f766e;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block'>Create your account</a></p><p>This invitation expires on {{ expires }}.</p></td></tr></table><p style=\\\"color:#9ca3af;font-size:12px\\\">Sent by {{ platform }} · secure backups for your organisation</p></td></tr></table></body></html>",
+    "is_active": true
+  }
+},
+{
+  "model": "core.template",
+  "pk": "f9e151e7-64a1-471d-b1af-58c9fab3c3da",
+  "fields": {
+    "date_created": "2026-12-17T21:16:02.713Z",
+    "date_modified": "2026-12-17T21:16:02.713Z",
+    "description": "One-time code for sign-in or verification",
+    "name": "Hifadhi: otp (SMS)",
+    "code": "hifadhi_otp_sms",
+    "system": "3d21a312-bc0c-41b7-bb3b-0fdfe0641650",
+    "organization_remote_code": "",
+    "notification_type": "4097cf00-4fb3-4355-8c4d-c07f5418e6be",
+    "subject": "",
+    "body": "{{ otp }} is your {{ platform }} {{ purpose_label }} code. It expires in {{ minutes }} min. Do not share it.",
+    "is_active": true
+  }
+}
+]
