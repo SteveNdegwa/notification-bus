@@ -75,7 +75,7 @@ class GmailSMTPServer(BaseProvider):
 
             # Determine if the message is HTML or plain text
             message = content.get('message', '')
-            if re.search(r'<[^>]+>', message):  # Simple check for HTML content
+            if content.get('is_html', bool(re.search(r'<[^>]+>', message))):
                 msg.attach(MIMEText(message, 'html'))
             else:
                 msg.attach(MIMEText(message, 'plain'))

@@ -157,8 +157,7 @@ class NotificationManager:
                     notification_type=notification_type,
                     organization_remote_code=notification_data['organization_remote_code'],
                 )
-                if email_thread is not None and template is None:
-                    raise ValueError("A valid email template is required")
+
 
                 recipient_resolution_status = Notification.RecipientResolutionStatus.NOT_REQUIRED
                 notification_status = Notification.Status.PENDING
@@ -181,7 +180,7 @@ class NotificationManager:
                 )
                 if notification is None:
                     raise Exception("Notification not created")
-                if email_thread is not None:
+                if email_thread is not None or (template is None and notification_type.name == "email"):
                     EmailNotification(notification).validate()
 
                 return notification
@@ -350,7 +349,7 @@ class NotificationManager:
         :param notification_type: Notification type for the requested template.
         :return: Matching system-scoped or global template, or None when no template name was provided.
         :rtype: Optional[Template]
-        :raises ValueError: If a coded template does not exist for the system or globally.
+        :raises ValueError: If a requested non-email template cannot be resolved.
         """
         if not template_code:
             return None
@@ -380,7 +379,7 @@ class NotificationManager:
                     output_field=IntegerField(),
                 )
             ).order_by("scope_priority").first()
-        if template is None:
+        if template is None and notification_type.name != "email":
             raise ValueError("Invalid template")
         return template
 

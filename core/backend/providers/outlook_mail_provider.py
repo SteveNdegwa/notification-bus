@@ -72,7 +72,7 @@ class OutlookMailProvider(BaseProvider):
             message = {
                 "subject": content.get("subject", ""),
                 "body": {
-                    "contentType": "HTML",
+                    "contentType": "HTML" if content.get("is_html", True) else "Text",
                     "content": content.get("message", ""),
                 },
                 "toRecipients": self._normalize_recipients(recipients),

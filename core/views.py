@@ -53,6 +53,15 @@ class NotifyAPIsManager:
                     {"code": "401.000.000", "message": "Missing authenticated system"},
                     status=401
                 )
+            # Remote callers supply inline attachments only. File paths are worker-local.
+            context = data.get("context")
+            if isinstance(context, dict):
+                for key in ("attachment", "attachments"):
+                    attachments = context.get(key)
+                    if attachments is not None:
+                        items = attachments if isinstance(attachments, list) else [attachments]
+                        if not all(isinstance(item, dict) for item in items):
+                            raise ValueError("Use inline attachment objects")
             data["system"] = str(system.id)
 
             manager = NotificationManager()

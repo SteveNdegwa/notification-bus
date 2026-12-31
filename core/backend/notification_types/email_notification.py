@@ -21,19 +21,42 @@ class EmailNotification(BaseNotification):
 
         :return: A dictionary with rendered email content and metadata.
         """
-        subject = (
-            self.notification.email_thread.name if self.notification.email_thread_id
-            else Template(self.template.subject).render(Context(self.context))
-        )
-        message = Template(self.template.body).render(Context(self.context))
+        if self.template:
+            subject = Template(self.template.subject or "").render(Context(self.context))
+            message = Template(self.template.body).render(Context(self.context))
+            extra = {"is_html": bool(re.search(r"<[^>]+>", message))}
+        else:
+            # Origin content is already rendered. Never evaluate request data as Django code.
+            subject, text, html = self.origin_content()
+            message = html or text
+            extra = {"is_html": bool(html), "text": text}
+        if self.notification.email_thread_id:
+            subject = self.notification.email_thread.name
 
         return {
+            **extra,
+            "reply_to": self.context.get("reply_to"),
+            "headers": self.context.get("headers") or {},
             'cc': self.context.get('cc', None),
             'bcc': self.context.get('bcc', None),
             'attachments': get_email_attachments(self.context),
             'subject': subject,
             'message': message
         }
+
+    def origin_content(self):
+        origin = self.context.get("origin_email", self.context)
+        if not isinstance(origin, dict):
+            raise ValidationError("Invalid origin_email")
+        values = [origin.get(k) or "" for k in ("subject", "message", "html")]
+        if not all(isinstance(v, str) for v in values):
+            raise ValidationError("Origin email fields must be strings")
+        subject, text, html = values
+        if not (text.strip() or html.strip()):
+            raise ValidationError("Missing email message or HTML")
+        if (not self.notification.email_thread_id and not subject.strip()) or re.search(r"[\r\n]", subject):
+            raise ValidationError("A single-line email subject is required")
+        return subject, text, html
 
     def validate(self) -> bool:
         """
@@ -48,7 +71,9 @@ class EmailNotification(BaseNotification):
             if not re.match(email_pattern, recipient):
                 raise ValidationError("Invalid email address")
 
-        if not self.notification.email_thread_id and not self.template.subject:
+        if not self.template:
+            self.origin_content()
+        elif not self.notification.email_thread_id and not self.template.subject:
             raise ValidationError("Email template requires a subject")
 
         return True
