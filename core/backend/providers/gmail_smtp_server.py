@@ -10,7 +10,7 @@ from email.utils import formatdate
 from typing import Dict, List
 
 from core.backend.email_attachments import get_email_attachments
-from core.backend.providers.base_provider import BaseProvider
+from core.backend.providers.base_provider import BaseProvider, branded_from, sender_address
 from core.models import Notification
 
 logger = logging.getLogger(__name__)
@@ -43,7 +43,7 @@ class GmailSMTPServer(BaseProvider):
 
             # Set sender details
             from_address = self.config.get('from_address', '')
-            msg['From'] = from_address
+            msg['From'] = branded_from(from_address)
             msg['Reply-To'] = self.config.get('reply_to', '')
 
             # Format recipient field
@@ -107,7 +107,7 @@ class GmailSMTPServer(BaseProvider):
             server.ehlo()
             server.set_debuglevel(0)  # Turn off debug output
             server.login(self.config['sender'], self.config['password'])
-            server.sendmail(from_addr=from_address, to_addrs=toaddrs, msg=msg.as_string())
+            server.sendmail(from_addr=sender_address(from_address), to_addrs=toaddrs, msg=msg.as_string())
             server.close()
             self.sent_message_id = content.get('message_id', '')
 

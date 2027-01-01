@@ -18,6 +18,8 @@ x-django-env: &django-env
 
   SYSTEM_BASE_URL: ${SYSTEM_BASE_URL}
   NOTIFICATION_ADMIN_EMAILS: ${NOTIFICATION_ADMIN_EMAILS}
+  # Display name on outgoing email (Gmail SMTP, Mailgun); blank means "Tanzira Notifications".
+  EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-Tanzira Notifications}
 
 x-app-image: &app-image ${IMAGE_TAG}
 

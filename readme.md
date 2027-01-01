@@ -21,6 +21,14 @@ Flat context fields `subject`, `message` and `html` are also accepted. Include t
 a subject unless the thread supplies one. HTTP attachments must be inline objects.
 SMS and push still need their own templates.
 
+## Sender name
+
+Every email shows the display name "Tanzira Notifications". Gmail SMTP and Mailgun build the From header
+from the `EMAIL_FROM_NAME` setting (environment variable, default `Tanzira Notifications`) and the address in
+the configuration's `from_address`; any display name stored in `from_address` is ignored. The SMTP envelope
+sender is the bare address. DJMail uses its own `DEFAULT_FROM_EMAIL`, so set the name there. Outlook (Graph)
+sends as the mailbox, so its name is the mailbox display name in Microsoft 365.
+
 ## Email branding
 
 Every email carries the calling system's logo. Callers may send a brand block in the context:
@@ -42,6 +50,6 @@ a logo header after `<body>` unless they already contain the logo URL. With no l
 Run `python manage.py setup_djmail` to register a disabled DJMail provider. Create a scoped
 configuration with `endpoint` (the full HTTPS URL ending in /api/send/) and `api_key`
 (the DJMail server's MAIL_API_KEY). Enable both configuration and provider when ready.
-DJMail controls the sender address. Copies are delivered as separate envelopes.
+DJMail controls the sender address and name (its `DEFAULT_FROM_EMAIL`). Copies are delivered as separate envelopes.
 Only live queued messages count as sent. For sandbox tests, isolate the test system from
 all other providers so fallback delivery cannot contact actual recipients.

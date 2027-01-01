@@ -4,7 +4,7 @@ import re
 
 import requests
 
-from core.backend.providers.base_provider import BaseProvider
+from core.backend.providers.base_provider import BaseProvider, branded_from
 from core.models import Notification
 
 
@@ -25,7 +25,7 @@ class MailgunProvider(BaseProvider):
             return Notification.Status.FAILED
         host = self.hosts[self.config.get("region", "us")]
         url = f"https://{host}/v3/{self.config['domain']}/messages"
-        data = {"from": self.config["from_address"], "to": recipients, "subject": content["subject"]}
+        data = {"from": branded_from(self.config["from_address"]), "to": recipients, "subject": content["subject"]}
         data["html" if content.get("is_html") else "text"] = content["message"]
         if content.get("text"):
             data["text"] = content["text"]

@@ -1,5 +1,25 @@
 from abc import ABC, abstractmethod
+from email.utils import formataddr, parseaddr
 from typing import Dict, List
+
+from django.conf import settings
+
+
+def sender_address(from_address: str) -> str:
+    """Bare address from a configured sender ("Name <a@b>" or "a@b"), or the raw value if unparseable."""
+    return parseaddr(from_address or "")[1] or from_address or ""
+
+
+def branded_from(from_address: str) -> str:
+    """
+    From header using the platform display name (settings.EMAIL_FROM_NAME) and the
+    configured address. Any display name stored in the provider config is replaced.
+    An empty or unparseable address is returned unchanged.
+    """
+    address = parseaddr(from_address or "")[1]
+    if not address:
+        return from_address or ""
+    return formataddr((settings.EMAIL_FROM_NAME, address))
 
 
 class BaseProvider(ABC):

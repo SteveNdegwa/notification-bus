@@ -220,6 +220,8 @@ IDMS_CLIENT_ID = os.environ.get('IDMS_CLIENT_ID', '')
 IDMS_CLIENT_SECRET = os.environ.get('IDMS_CLIENT_SECRET', '')
 IDMS_REQUEST_TIMEOUT = int(os.environ.get('IDMS_REQUEST_TIMEOUT', '10'))
 SYSTEM_BASE_URL = os.environ.get('SYSTEM_BASE_URL', '')
+# Display name on every outgoing email (Gmail SMTP and Mailgun); the address stays per provider config.
+EMAIL_FROM_NAME = os.environ.get('EMAIL_FROM_NAME', '').strip() or 'Tanzira Notifications'
 NOTIFICATION_ADMIN_EMAILS = [
     email.strip()
     for email in os.environ.get('NOTIFICATION_ADMIN_EMAILS', '').split(',')
