@@ -1,6 +1,7 @@
 import json
 import secrets
 from django.core.exceptions import ValidationError
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 from base.models import GenericBaseModel, BaseModel
@@ -40,6 +41,17 @@ class System(GenericBaseModel):
         help_text="Marks the system record used by this notification service for internal notifications.",
     )
     email_signature = models.TextField(blank=True)
+    email_logo_url = models.URLField(
+        blank=True,
+        help_text="Absolute http(s) URL of a PNG logo shown at the top of emails when the caller sends no brand.",
+    )
+    email_logo_width = models.PositiveSmallIntegerField(
+        blank=True, null=True, validators=[MinValueValidator(1), MaxValueValidator(600)],
+        help_text="Logo display width in px (1-600). Set it for wide logos so Outlook scales them correctly.",
+    )
+    email_brand_color = models.CharField(
+        max_length=7, blank=True, help_text="Accent colour for branded emails, e.g. #0284c7.",
+    )
     sms_signature = models.CharField(max_length=160, blank=True)
     callback_enabled = models.BooleanField(default=False)
     webhook_url = models.URLField(blank=True, null=True)

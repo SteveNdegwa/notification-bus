@@ -5,6 +5,7 @@ from django.core.exceptions import ValidationError
 from django.template import Template, Context
 
 from core.backend.email_attachments import get_email_attachments
+from core.backend.email_branding import apply_brand, resolve_brand
 from core.backend.notification_types.base_notification import BaseNotification
 
 
@@ -30,6 +31,8 @@ class EmailNotification(BaseNotification):
             subject, text, html = self.origin_content()
             message = html or text
             extra = {"is_html": bool(html), "text": text}
+        extra = apply_brand({**extra, "message": message}, resolve_brand(self.context, self.notification.system))
+        message = extra.pop("message")
         if self.notification.email_thread_id:
             subject = self.notification.email_thread.name
 

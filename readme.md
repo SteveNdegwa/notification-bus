@@ -21,6 +21,22 @@ Flat context fields `subject`, `message` and `html` are also accepted. Include t
 a subject unless the thread supplies one. HTTP attachments must be inline objects.
 SMS and push still need their own templates.
 
+## Email branding
+
+Every email carries the calling system's logo. Callers may send a brand block in the context:
+
+```json
+"brand":{"name":"RentWave","logo_url":"https://example.org/logo.png","color":"#0284c7","url":"https://example.org","width":180}
+```
+
+`logo_url` (absolute http/https PNG) is required; `color` (`#rrggbb`), `url` and `width` are optional.
+`width` is the logo's display width in px (1-600, int or digit string); when set, the image gets a `width`
+attribute instead of a fixed 36px height, so wide logos scale correctly in Outlook. Other values must be
+strings and are escaped, never rendered as template code; an invalid brand is ignored. Without a valid
+brand, the System's `email_logo_url`, `email_logo_width` and `email_brand_color` (set in admin) are used with
+the System name. Plain text and HTML fragments are wrapped in a branded layout with a plain-text alternative. Full HTML documents get
+a logo header after `<body>` unless they already contain the logo URL. With no logo at all, email is unchanged.
+
 ## Self-hosted DJMail
 
 Run `python manage.py setup_djmail` to register a disabled DJMail provider. Create a scoped
